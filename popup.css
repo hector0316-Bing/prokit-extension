@@ -26,11 +26,11 @@ button.link { border: 0; background: none; color: #1b64be; padding: 2px; }
 
 /* Working view: a hand writing on a sheet, with an estimated progress bar below. */
 #working { display: flex; flex-direction: column; gap: 8px; align-items: stretch; padding-top: 4px; }
-.scribe { width: 100%; max-width: 300px; align-self: center; overflow: visible; }
+.scribe { width: 100%; max-width: 300px; align-self: center; overflow: visible; margin-bottom: 18px; }
 .scribe .sheet { fill: #fff; stroke: #cfd4dc; stroke-width: 1.2; filter: drop-shadow(0 2px 3px rgba(16, 24, 40, .12)); }
 .scribe .rule { stroke: #1b64be; stroke-width: 3; stroke-linecap: round; opacity: .85; }
 .scribe .ink { animation: ink-fade 6s linear infinite; }
-.scribe .ink path { fill: none; stroke: #344054; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.scribe .ink text { font: 600 11.5px 'Segoe Script', 'Bradley Hand', 'Brush Script MT', 'Comic Sans MS', cursive; fill: #2b3445; clip-path: inset(-6px 100% -6px -2px); }
 .scribe .l1 { animation: write-1 6s linear infinite; }
 .scribe .l2 { animation: write-2 6s linear infinite; }
 .scribe .l3 { animation: write-3 6s linear infinite; }
@@ -41,15 +41,15 @@ button.link { border: 0; background: none; color: #1b64be; padding: 2px; }
 .scribe .barrel { fill: #f7b928; } .scribe .barrel-shade { fill: #e09c12; }
 .scribe .ferrule { fill: #b8bfc9; } .scribe .eraser { fill: #f08c8c; }
 .scribe .wood { fill: #f1d3ad; } .scribe .lead { fill: #2b2f36; }
-@keyframes write-1 { 0% { stroke-dashoffset: 100; } 25%, 100% { stroke-dashoffset: 0; } }
-@keyframes write-2 { 0%, 28% { stroke-dashoffset: 100; } 53%, 100% { stroke-dashoffset: 0; } }
-@keyframes write-3 { 0%, 56% { stroke-dashoffset: 100; } 81%, 100% { stroke-dashoffset: 0; } }
+@keyframes write-1 { 0% { clip-path: inset(-6px 100% -6px -2px); } 25%, 100% { clip-path: inset(-6px -2px -6px -2px); } }
+@keyframes write-2 { 0%, 28% { clip-path: inset(-6px 100% -6px -2px); } 53%, 100% { clip-path: inset(-6px -2px -6px -2px); } }
+@keyframes write-3 { 0%, 56% { clip-path: inset(-6px 100% -6px -2px); } 81%, 100% { clip-path: inset(-6px -2px -6px -2px); } }
 @keyframes ink-fade { 0%, 91% { opacity: 1; } 97%, 100% { opacity: 0; } }
 @keyframes hand-move {
-  0% { transform: translate(48px, 50px); } 25% { transform: translate(162px, 50px); }
-  28% { transform: translate(48px, 74px); } 53% { transform: translate(162px, 74px); }
-  56% { transform: translate(48px, 98px); } 81% { transform: translate(162px, 98px); }
-  90% { transform: translate(170px, 104px); } 100% { transform: translate(48px, 50px); }
+  0% { transform: translate(48px, 53px); } 25% { transform: translate(162px, 53px); }
+  28% { transform: translate(48px, 77px); } 53% { transform: translate(162px, 77px); }
+  56% { transform: translate(48px, 101px); } 81% { transform: translate(162px, 101px); }
+  90% { transform: translate(172px, 108px); } 100% { transform: translate(48px, 53px); }
 }
 @keyframes hand-jitter { from { transform: translateY(-1.6px) rotate(-1.5deg); } to { transform: translateY(1.6px) rotate(1.5deg); } }
 .stage { margin: 2px 0 0; text-align: center; font-weight: 600; color: #344054; }
@@ -58,7 +58,11 @@ button.link { border: 0; background: none; color: #1b64be; padding: 2px; }
 .barMeta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #344054; font-variant-numeric: tabular-nums; }
 #working .muted { text-align: center; }
 @media (prefers-reduced-motion: reduce) {
-  .scribe .ink, .scribe .ink path, .scribe .hand, .scribe .jitter { animation: none; }
-  .scribe .ink path { stroke-dashoffset: 0; }
-  .scribe .hand { transform: translate(170px, 104px); }
+  .scribe .ink, .scribe .ink text, .scribe .hand, .scribe .jitter { animation: none; }
+  .scribe .ink text { clip-path: none; }
+  .scribe .hand { transform: translate(172px, 108px); }
 }
+.scribe .nail { fill: #fbe3d2; stroke: #d39f77; stroke-width: .6; }
+.scribe .crease { fill: none; stroke: #c98f66; stroke-width: .9; stroke-linecap: round; opacity: .75; }
+.scribe .cuff { fill: #fff; stroke: #c9d1dc; stroke-width: 1; stroke-linejoin: round; }
+.scribe .cast { fill: #101828; opacity: .1; }
