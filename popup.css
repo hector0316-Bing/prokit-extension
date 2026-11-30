@@ -1,0 +1,64 @@
+* { box-sizing: border-box; }
+body { min-width: 300px; margin: 0; padding: 12px 14px 14px; font: 13px/1.45 system-ui, 'Segoe UI', sans-serif; color: #1a1f29; background: #fff; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.brand { font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 7px; } .brand img { border-radius: 6px; } .brand span { color: #1b64be; margin-left: -7px; }
+form, #result { display: flex; flex-direction: column; gap: 9px; }
+[hidden] { display: none !important; }
+label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: 600; color: #344054; }
+input, select, textarea { font: inherit; font-weight: 400; padding: 6px 8px; border: 1px solid #cfd4dc; border-radius: 6px; color: #1a1f29; width: 100%; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #84b9f3; }
+textarea { resize: vertical; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.row { display: flex; gap: 8px; } .row button { flex: 1; }
+button { font: inherit; padding: 7px 10px; border-radius: 6px; border: 1px solid #cfd4dc; background: #fff; cursor: pointer; }
+button:hover:not(:disabled) { background: #f1f3f6; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+button.primary { background: #1b64be; border-color: #1b64be; color: #fff; font-weight: 600; }
+button.primary:hover:not(:disabled) { background: #0f4a96; }
+button.link { border: 0; background: none; color: #1b64be; padding: 2px; }
+.muted { color: #667085; font-size: 12px; margin: 0; }
+.alert { padding: 8px 10px; border-radius: 6px; margin-bottom: 9px; border: 1px solid; }
+.alert.error { background: #fdecea; border-color: #f3b8b1; color: #b42318; }
+.alert.info { background: #e8f1fd; border-color: #b6d5f8; color: #0e3d7e; }
+.alert.ok { background: #e4f5ea; border-color: #a9dcbb; color: #17663a; }
+#result p { margin: 0; }
+.alert.warn { background: #fff4e0; border-color: #f3cf8f; color: #8a4b00; }
+
+/* Working view: a hand writing on a sheet, with an estimated progress bar below. */
+#working { display: flex; flex-direction: column; gap: 8px; align-items: stretch; padding-top: 4px; }
+.scribe { width: 100%; max-width: 300px; align-self: center; overflow: visible; }
+.scribe .sheet { fill: #fff; stroke: #cfd4dc; stroke-width: 1.2; filter: drop-shadow(0 2px 3px rgba(16, 24, 40, .12)); }
+.scribe .rule { stroke: #1b64be; stroke-width: 3; stroke-linecap: round; opacity: .85; }
+.scribe .ink { animation: ink-fade 6s linear infinite; }
+.scribe .ink path { fill: none; stroke: #344054; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.scribe .l1 { animation: write-1 6s linear infinite; }
+.scribe .l2 { animation: write-2 6s linear infinite; }
+.scribe .l3 { animation: write-3 6s linear infinite; }
+.scribe .hand { animation: hand-move 6s linear infinite; }
+.scribe .jitter { animation: hand-jitter .22s ease-in-out infinite alternate; }
+.scribe .skin { fill: #f3c9a5; stroke: #d39f77; stroke-width: 1; stroke-linejoin: round; }
+.scribe .sleeve { fill: #1b64be; stroke: #0f4a96; stroke-width: 1; stroke-linejoin: round; }
+.scribe .barrel { fill: #f7b928; } .scribe .barrel-shade { fill: #e09c12; }
+.scribe .ferrule { fill: #b8bfc9; } .scribe .eraser { fill: #f08c8c; }
+.scribe .wood { fill: #f1d3ad; } .scribe .lead { fill: #2b2f36; }
+@keyframes write-1 { 0% { stroke-dashoffset: 100; } 25%, 100% { stroke-dashoffset: 0; } }
+@keyframes write-2 { 0%, 28% { stroke-dashoffset: 100; } 53%, 100% { stroke-dashoffset: 0; } }
+@keyframes write-3 { 0%, 56% { stroke-dashoffset: 100; } 81%, 100% { stroke-dashoffset: 0; } }
+@keyframes ink-fade { 0%, 91% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes hand-move {
+  0% { transform: translate(48px, 50px); } 25% { transform: translate(162px, 50px); }
+  28% { transform: translate(48px, 74px); } 53% { transform: translate(162px, 74px); }
+  56% { transform: translate(48px, 98px); } 81% { transform: translate(162px, 98px); }
+  90% { transform: translate(170px, 104px); } 100% { transform: translate(48px, 50px); }
+}
+@keyframes hand-jitter { from { transform: translateY(-1.6px) rotate(-1.5deg); } to { transform: translateY(1.6px) rotate(1.5deg); } }
+.stage { margin: 2px 0 0; text-align: center; font-weight: 600; color: #344054; }
+.bar { height: 10px; border-radius: 999px; background: #e6eaf0; overflow: hidden; }
+#barFill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #1b64be, #4a94ea); transition: width .5s linear; }
+.barMeta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #344054; font-variant-numeric: tabular-nums; }
+#working .muted { text-align: center; }
+@media (prefers-reduced-motion: reduce) {
+  .scribe .ink, .scribe .ink path, .scribe .hand, .scribe .jitter { animation: none; }
+  .scribe .ink path { stroke-dashoffset: 0; }
+  .scribe .hand { transform: translate(170px, 104px); }
+}

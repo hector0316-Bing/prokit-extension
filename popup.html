@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="icons/icon48.png" width="24" height="24" alt="" />Prokit<span>.tech</span></div>
+      <button id="signout" class="link" hidden>Sign out</button>
+    </header>
+
+    <div id="alert" class="alert" hidden></div>
+
+    <!-- Sign in -->
+    <form id="login" hidden>
+      <label>Email <input id="email" type="email" required /></label>
+      <label>Password <input id="password" type="password" required /></label>
+      <button class="primary">Sign in</button>
+      <p class="muted">Create your account in the Prokit.tech web app first.</p>
+    </form>
+
+    <!-- Apply -->
+    <form id="apply" hidden>
+      <div class="grid">
+        <label>Profile <select id="profile" required></select></label>
+        <label>Template <select id="template"></select></label>
+      </div>
+      <label>AI model <select id="model"></select></label>
+      <label>Company <input id="company" required /></label>
+      <label>Position <input id="position" required /></label>
+      <label>Job URL <input id="jobUrl" /></label>
+      <label>Job description
+        <textarea id="description" rows="7" required placeholder="Not detected — select the description text on the page and press Re-scan, or paste it here."></textarea>
+      </label>
+      <button type="button" id="downloadExisting" class="primary" hidden>Download the existing resume (PDF)</button>
+      <div class="row">
+        <button type="button" id="rescan">Re-scan page</button>
+        <button id="tailor" class="primary">Tailor resume</button>
+      </div>
+    </form>
+
+    <!-- Working: shown while a resume is being written -->
+    <div id="working" hidden>
+      <svg class="scribe" viewBox="0 0 220 132" role="img" aria-label="Writing the resume">
+        <rect class="sheet" x="30" y="8" width="160" height="116" rx="7" />
+        <path class="rule" d="M48 26 h70" />
+        <g class="ink">
+          <path class="l1" pathLength="100" d="M48 50 q3 -8 6 0 t6 0 t6 0 t6 0 M80 50 q3 -8 6 0 t6 0 t6 0 M106 50 q3 -8 6 0 t6 0 t6 0 t6 0 t6 0 M144 50 q3 -8 6 0 t6 0 t6 0" />
+          <path class="l2" pathLength="100" d="M48 74 q3 -8 6 0 t6 0 t6 0 M74 74 q3 -8 6 0 t6 0 t6 0 t6 0 t6 0 M112 74 q3 -8 6 0 t6 0 M132 74 q3 -8 6 0 t6 0 t6 0 t6 0" />
+          <path class="l3" pathLength="100" d="M48 98 q3 -8 6 0 t6 0 t6 0 t6 0 t6 0 M86 98 q3 -8 6 0 t6 0 M106 98 q3 -8 6 0 t6 0 t6 0 t6 0 M138 98 q3 -8 6 0 t6 0 t6 0" />
+        </g>
+        <g class="hand">
+          <g class="jitter">
+            <path class="sleeve" d="M44 2 L78 26 L64 46 L30 22 Z" />
+            <path class="skin" d="M14 -14 C22 -22 36 -18 44 -6 C52 4 48 18 38 24 C28 30 14 24 10 12 C7 4 8 -8 14 -14 Z" />
+            <g transform="rotate(-56)">
+              <rect class="eraser" x="60" y="-3.6" width="7" height="7.2" rx="2.4" />
+              <rect class="ferrule" x="55" y="-3.6" width="5" height="7.2" />
+              <rect class="barrel" x="9" y="-3.6" width="46" height="7.2" />
+              <path class="barrel-shade" d="M9 1 h46 v2.6 h-46 Z" />
+              <path class="wood" d="M0 0 L9 -3.6 L9 3.6 Z" />
+              <path class="lead" d="M0 0 L3.2 -1.3 L3.2 1.3 Z" />
+            </g>
+            <path class="skin finger" d="M5 -13 C9 -19 17 -19 19 -13 L24 -1 C26 5 18 9 15 3 Z" />
+            <path class="skin finger" d="M16 0 C20 -5 29 -3 30 3 C31 9 24 13 19 10 C15 8 13 4 16 0 Z" />
+          </g>
+        </g>
+      </svg>
+      <p id="stage" class="stage">Reading the job description</p>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><div id="barFill"></div></div>
+      <div class="barMeta"><span id="percent">0%</span><span id="elapsed">0:00</span></div>
+      <p class="muted">Estimated progress. A resume usually takes one to three minutes; keep this panel open.</p>
+    </div>
+
+    <!-- Result -->
+    <div id="result" hidden>
+      <p id="resultText"></p>
+      <div class="row">
+        <button id="download" class="primary">Download PDF</button>
+        <button id="openApp">Open web app</button>
+      </div>
+      <button id="another">Tailor another job</button>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
