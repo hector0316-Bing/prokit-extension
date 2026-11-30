@@ -245,7 +245,13 @@ $('rescan').addEventListener('click', () => { alertBox(''); scan(); });
 // The server does not report how far along a resume is, so the bar is an estimate from
 // elapsed time: it climbs quickly at first, slows down, and never claims more than 95%
 // until the resume has actually arrived.
-const STAGES = [[0, 'Reading the job description'], [18, 'Drafting the resume'], [55, 'Checking the match against the posting'], [80, 'Revising and polishing']];
+// The server tailors in four steps; the bar is an estimate of where it is among them.
+const STAGES = [
+  [0, 'Step 1 of 4 · Reading the job description'],
+  [10, 'Step 2 of 4 · Matching your experience and writing the resume'],
+  [50, 'Step 3 of 4 · Rewriting it in a natural, human voice'],
+  [75, 'Step 4 of 4 · Checking the facts and the match to the job'],
+];
 const progress = {
   timer: 0,
   started: 0,
@@ -258,7 +264,7 @@ const progress = {
   },
   tick() {
     const secs = (Date.now() - progress.started) / 1000;
-    progress.set(95 * (1 - Math.exp(-secs / 55)));
+    progress.set(95 * (1 - Math.exp(-secs / 110)));
     $('elapsed').textContent = Math.floor(secs / 60) + ':' + String(Math.floor(secs % 60)).padStart(2, '0');
   },
   start() {
@@ -278,7 +284,7 @@ $('apply').addEventListener('submit', async (e) => {
   const force = !!state.existing;
   if (force && !confirm(`Regenerate the resume for ${state.existing.company}? The saved resume for that application will be replaced.`)) return;
   button.disabled = true;
-  button.textContent = 'Tailoring… this takes 1–2 minutes';
+  button.textContent = 'Tailoring… this takes 3–5 minutes';
   alertBox('');
   state.busy = true;
   show('working');
