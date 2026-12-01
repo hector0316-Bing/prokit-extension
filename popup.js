@@ -9,6 +9,9 @@ let state = { apiUrl: API_URL, token: '', profiles: [], application: null, exist
 function show(view) {
   for (const id of ['login', 'apply', 'working', 'result']) $(id).hidden = id !== view;
   $('signout').hidden = view === 'login';
+  // The puzzles are offered while a resume is being written; a game in progress stays
+  // on screen when the resume arrives, so it is not snatched away mid-move.
+  $('play').hidden = !(view === 'working' || (view === 'result' && window.puzzles?.isOpen()));
 }
 function alertBox(text, tone = 'error') {
   $('alert').hidden = !text;

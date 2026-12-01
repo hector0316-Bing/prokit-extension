@@ -24,3 +24,7 @@ https://github.com/<owner>/<repo>/releases/download/v<version>/prokit-extension-
 ## Server address
 
 The server the extension talks to is `API_URL` at the top of `popup.js`.
+
+## Puzzles while you wait
+
+While a resume is being written (three to five minutes), the panel offers **Play a small puzzle while you wait** under the progress bar. It is optional and closed by default. Ten small puzzles: Slide, Lamps, Pairs, Count, Towers, Crossing, Rows, Echo, Code and Words (`puzzles.js`). A game in progress stays on screen when the resume arrives; the PDF still downloads by itself.
