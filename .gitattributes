@@ -4,3 +4,4 @@
 release.mjs export-ignore
 .gitattributes export-ignore
 .gitignore export-ignore
+puzzles-preview.html export-ignore

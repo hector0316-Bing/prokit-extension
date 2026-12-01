@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prokit.tech puzzles (preview)</title>
+    <link rel="stylesheet" href="popup.css" />
+    <style>
+      /* Preview only: the width of the extension's side panel, centred on the page. */
+      html { background: #eef0f4; }
+      body { width: 340px; min-height: 100vh; margin: 0 auto; box-shadow: 0 0 0 1px #dfe3ea; }
+      #play { margin-top: 0; padding-top: 0; border-top: 0; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="icons/icon48.png" width="24" height="24" alt="" />Prokit<span>.tech</span></div>
+      <span class="muted">Puzzles preview</span>
+    </header>
+    <!-- The same block and script the extension uses, without the tailoring screen. -->
+    <div id="play"></div>
+    <script src="puzzles.js"></script>
+    <script>document.querySelector('.pz-toggle').click();</script>
+  </body>
+</html>
